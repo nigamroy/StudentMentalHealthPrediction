@@ -1,6 +1,6 @@
 # Student Mental Health Prediction (Deep Learning + FastAPI)
 
-An end-to-end **Deep Learning** web application that predicts a student's **Mental Health Wellness Score (`0–10`)** from daily social media screen time, phone unlock frequency, sleep duration, physical activity, study workload, and perceived stress—presented inside a soothing **Botanical Therapy Bento Dashboard** with live 5-axis radar telemetry, animated neural forward-pass visualization, and counterfactual *What-If* habit simulation.
+An end-to-end **Deep Learning** web application that predicts a student's **Mental Health Wellness Score (`0–10`)** from daily social media screen time, phone unlock frequency, sleep duration, physical activity, study workload, and perceived stress—presented through a calming **MindSpace** interface with a three-step check-in, quick sample presets, a visual well-being report (wellness index gauge, daily rhythm chart, habit comparison bars, 5-pillar balance radar), personalized reflections, and gentle self-care tips.
 
 ![MindSpace Student Mental Health Dashboard](./docs/dashboard-preview-v3.png)
 
@@ -13,7 +13,7 @@ flowchart LR
     A["CSV Dataset<br/>(5,000 rows × 13 cols)"] --> B["Google Colab / Local Training<br/>Leak-Free Preprocessing + Keras MLP"]
     B --> C["Exported Artifacts<br/>preprocessor.pkl + mental_health_model.keras"]
     C --> D["FastAPI + Pydantic Server<br/>POST /api/predict + /docs"]
-    D <--> E["Vanilla HTML / CSS / JS UI<br/>Animated SVG Gauge & Habit Insights"]
+    D <--> E["Vanilla HTML / CSS / JS UI<br/>3-Step Check-In & Visual Well-Being Report"]
 ```
 
 ---
