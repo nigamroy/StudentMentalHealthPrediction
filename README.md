@@ -2,7 +2,7 @@
 
 An end-to-end **Deep Learning** web application that predicts a student's **Mental Health Wellness Score (`0–10`)** from daily social media screen time, phone unlock frequency, sleep duration, physical activity, study workload, and perceived stress—presented inside a soothing **Botanical Therapy Bento Dashboard** with live 5-axis radar telemetry, animated neural forward-pass visualization, and counterfactual *What-If* habit simulation.
 
-![MindPulse DL Botanical Therapy Dashboard](./docs/dashboard-preview.png)
+![MindSpace Student Mental Health Dashboard](./docs/dashboard-preview.png)
 
 ---
 
