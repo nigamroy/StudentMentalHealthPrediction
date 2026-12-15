@@ -119,7 +119,7 @@
       const data = await res.json();
       if (data.artifacts_loaded) {
         dot.className = "nav-model-dot is-ready";
-        dot.title = "AI model ready";
+        dot.title = "Prediction model ready";
         $("setup-banner").classList.add("hidden");
         $("footer-model-status").textContent = "Keras Neural Model · Ready";
         const m = data.metrics && (data.metrics.test_metrics || data.metrics);
