@@ -1,910 +1,742 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MindPulse Sanctuary | Student Mental Wellness &amp; Deep Learning Lab</title>
+  <title>MindSpace — Student Mental Health &amp; Well-Being Reflection</title>
   <meta
     name="description"
-    content="Interactive Deep Learning & Behavioral Analytics Dashboard predicting student mental health scores (0–10) with live 5-axis radar morphing, Keras MLP pulse visualization, and What-If habit simulation."
+    content="A calm, human-centered space to reflect on daily digital habits, sleep, and stress—and visualize your student mental health balance clearly."
   />
 
-  <!-- Google Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Telemetry) -->
+  <!-- Clean Geometric Editorial Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Stylesheet (supports direct static mount at / as well as /static mount) -->
   <link
     rel="stylesheet"
-    href="./styles.css?v=2"
-    onerror="this.onerror=null;this.href='/static/styles.css?v=2';"
+    href="./styles.css?v=3"
+    onerror="this.onerror=null;this.href='/static/styles.css?v=3';"
   />
 </head>
 <body>
-  <!-- Animated Aurora Mesh & Subtle Neural Grid Background -->
-  <div class="aurora-canvas" aria-hidden="true">
-    <div class="aurora-blob blob-cyan"></div>
-    <div class="aurora-blob blob-violet"></div>
-    <div class="aurora-blob blob-emerald"></div>
-    <div class="neural-grid-overlay"></div>
-  </div>
-
   <!-- =====================================================================
-       TOP STICKY GLASSMORPHIC HEADER
+       SECTION 1: SERENE EDITORIAL HERO (MENTIVA-INSPIRED DESIGN LANGUAGE)
        ===================================================================== -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-            <path
-              d="M12 16C12 11.5 15.5 7.5 20.5 6.5C19.5 11.5 16.5 15.5 12 16Z"
-              fill="currentColor"
-              fill-opacity="0.25"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-            />
-            <circle cx="9" cy="10" r="1.5" fill="currentColor" />
-            <circle cx="7.5" cy="14" r="1.2" fill="currentColor" />
+  <div class="hero-stage" id="overview">
+    <!-- Ambient Iridescent Aura Layers -->
+    <div class="hero-aura-bg" aria-hidden="true">
+      <div class="aura-wash wash-bottom-left"></div>
+      <div class="aura-wash wash-center-halo"></div>
+      <div class="aura-streak"></div>
+    </div>
+
+    <!-- Minimal Airy Top Navigation -->
+    <header class="top-nav">
+      <div class="shell nav-inner">
+        <a href="#overview" class="brand-mark" aria-label="MindSpace Home">
+          <!-- Cobalt Clover / 4-Petal Bloom Icon -->
+          <svg class="clover-icon" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="6.5" fill="currentColor" />
+            <circle cx="20" cy="12" r="6.5" fill="currentColor" />
+            <circle cx="12" cy="20" r="6.5" fill="currentColor" />
+            <circle cx="20" cy="20" r="6.5" fill="currentColor" />
           </svg>
+          <span class="brand-name">MINDSPACE</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#overview">OVERVIEW</a>
+          <a href="#checkin">CHECK-IN</a>
+          <a href="#insights">INSIGHTS</a>
+          <a href="#selfcare">SELF CARE</a>
+        </nav>
+
+        <div class="nav-cta-group">
+          <span id="nav-model-dot" class="nav-model-dot" title="Checking AI model status…"></span>
+          <a href="#checkin" class="nav-pill-btn">GET STARTED</a>
         </div>
-        <div>
-          <div class="brand-title-row">
-            <span class="brand-title">MindPulse <span class="brand-accent">DL</span></span>
-            <span class="version-chip">Keras MLP</span>
-          </div>
-          <span class="brand-subtitle">Mindful Behavioral Sanctuary &amp; Neural Wellness Lab</span>
+      </div>
+    </header>
+
+    <!-- Main Hero Canvas -->
+    <section class="shell hero-canvas" aria-labelledby="hero-headline">
+      <!-- Top-Left Bold Editorial Display Headline -->
+      <div class="hero-headline-block">
+        <h1 id="hero-headline">
+          MAKE SPACE<br />
+          FOR A HEALTHIER<br />
+          MIND
+        </h1>
+      </div>
+
+      <!-- Centerpiece Serene Portrait + Luminous Halo Rings -->
+      <div class="hero-portrait-stage" aria-hidden="true">
+        <div class="halo-ring ring-outer"></div>
+        <div class="halo-ring ring-inner"></div>
+        <div class="portrait-frame">
+          <img
+            src="./assets/hero-mindful.jpg"
+            alt=""
+            class="hero-portrait-img"
+            onerror="this.style.display='none'"
+          />
         </div>
       </div>
 
-      <div class="header-actions">
-        <!-- Live Model Health Status Pill (GET /api/health) -->
-        <div class="health-cluster">
-          <button
-            type="button"
-            id="health-badge"
-            class="health-badge status-loading"
-            title="Click to refresh backend model health status"
-            aria-live="polite"
-          >
-            <span id="health-dot" class="health-dot"></span>
-            <span id="health-text">Checking Model…</span>
-          </button>
+      <!-- Top-Right Crisp White Architectural Stat Card -->
+      <aside class="hero-stat-card" aria-label="Model insight highlight">
+        <p class="stat-lead">Students gain clarity on daily habits</p>
+        <div id="hero-accuracy-stat" class="stat-big-num">84%</div>
+        <p class="stat-sub">predictive precision across 5,000 student profiles</p>
 
-          <!-- Test-set R² / MAE pill -->
-          <span
-            id="metrics-pill"
-            class="metrics-pill hidden"
-            title="Test-set evaluation metrics from model_metadata.json"
-          ></span>
-        </div>
+        <!-- Signature Cobalt Petal Motif Rising from Card Bottom -->
+        <svg class="stat-petal-art" viewBox="0 0 180 68" fill="none" aria-hidden="true">
+          <circle cx="90" cy="48" r="26" fill="#1849B6" />
+          <circle cx="60" cy="58" r="24" fill="#1849B6" />
+          <circle cx="120" cy="58" r="24" fill="#1849B6" />
+          <circle cx="38" cy="72" r="20" fill="#1849B6" />
+          <circle cx="142" cy="72" r="20" fill="#1849B6" />
+        </svg>
+      </aside>
 
-        <!-- 1-Click Soothing Daylight / Evening Forest Theme Toggle -->
-        <button
-          type="button"
-          id="theme-toggle"
-          class="icon-action-btn"
-          title="Switch between Soothing Sage Daylight and Evening Forest Night Mode"
-          aria-label="Toggle Sage Light or Evening Forest theme"
-        >
-          <!-- Sun icon (shown in dark mode to switch to light) -->
-          <svg id="icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2" />
-            <path
-              d="M12 2V4.5M12 19.5V22M4.93 4.93L6.7 6.7M17.3 17.3L19.07 19.07M2 12H4.5M19.5 12H22M4.93 19.07L6.7 17.3M17.3 6.7L19.07 4.93"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
-          <!-- Moon icon (shown in light mode to switch to dark) -->
-          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span id="theme-label" class="theme-btn-text">Evening Calm</span>
-        </button>
+      <!-- Bottom-Left Mission Block -->
+      <div class="hero-mission-block">
+        <span class="mission-kicker">OUR MISSION</span>
+        <p class="mission-copy">
+          We make student mental health reflection accessible, personalized and clear—for a calmer, happier routine.
+        </p>
+      </div>
 
-        <!-- FastAPI Swagger UI Link -->
-        <a
-          href="/docs"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="docs-link"
-          title="Open interactive FastAPI OpenAPI / Swagger documentation"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M14 3H21V10M21 3L10 14M18 13V19C18 20.1046 17.1046 21 16 21H5C3.89543 21 3 20.1046 3 19V8C3 6.89543 3.89543 6 5 6H11"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>API Docs</span>
+      <!-- Bottom-Center Luminous Violet Circular Orb CTA -->
+      <div class="hero-orb-wrap">
+        <a href="#checkin" class="journey-orb" aria-label="Start your 1-minute wellness check-in">
+          <span class="orb-arrow" aria-hidden="true">↗</span>
+          <span class="orb-text">START YOUR<br />JOURNEY</span>
         </a>
       </div>
-    </div>
-  </header>
 
-  <!-- =====================================================================
-       CONDITIONAL BANNER WHEN COLAB ARTIFACTS ARE NOT LOADED YET
-       ===================================================================== -->
-  <div id="artifacts-banner" class="artifacts-banner hidden" role="status">
-    <div class="container banner-inner">
-      <div class="banner-content">
-        <span class="banner-badge">Setup Required</span>
-        <p id="artifacts-banner-msg">
-          <strong>Awaiting Colab Artifacts:</strong> Run
-          <code>colab/train_mental_health_model.ipynb</code> in Google Colab and drop
-          <code>preprocessor.pkl</code>, <code>mental_health_model.keras</code>, and
-          <code>model_metadata.json</code> into <code>artifacts/</code>.
+      <!-- Bottom-Right Editorial Tagline -->
+      <div class="hero-motto-block">
+        <p>
+          REAL HABITS.<br />
+          CLEAR GRAPHS.<br />
+          MEANINGFUL<br />
+          PROGRESS.
         </p>
       </div>
-      <button type="button" id="recheck-health-btn" class="banner-btn">
-        Re-check Status
-      </button>
+    </section>
+  </div>
+
+  <!-- Optional Gentle Setup Notice (Only shown if FastAPI artifacts are missing) -->
+  <div id="setup-banner" class="setup-banner hidden" role="status">
+    <div class="shell setup-banner-inner">
+      <p id="setup-banner-text">
+        <strong>Model warming up:</strong> Place <code>preprocessor.pkl</code> and
+        <code>mental_health_model.keras</code> into <code>artifacts/</code> to enable live predictions.
+      </p>
+      <button type="button" id="retry-health-btn" class="text-action-btn">Refresh status</button>
     </div>
   </div>
 
   <!-- =====================================================================
-       MAIN BENTO-GRID ANALYTICS WORKSPACE
+       SECTION 2: SIMPLE, SPACIOUS 3-STEP GUIDED CHECK-IN
        ===================================================================== -->
-  <main class="container main-content">
-    <!-- Hero + Quick-Load Sample Student Bento Strip -->
-    <section class="hero-bento">
-      <div class="hero-copy">
-        <div class="eyebrow-pill">
-          <span class="pulse-indicator" aria-hidden="true"></span>
-          <span>Deep Neural Regression</span>
-          <span class="dot-sep" aria-hidden="true">•</span>
-          <span>5,000 Student Profiles</span>
-          <span class="dot-sep" aria-hidden="true">•</span>
-          <span>12 Behavioral Signals</span>
-        </div>
-        <h1>Student Mental Health &amp; Digital Habit Intelligence</h1>
-        <p class="hero-description">
-          Real-time neural inference mapping daily screen exposure, phone unlocks, sleep
-          architecture, study workload, and movement into a holistic
-          <strong>Wellness Score (0–10)</strong> with interactive <em>What-If</em> simulation.
+  <section id="checkin" class="section-block checkin-section">
+    <div class="shell narrow-shell">
+      <div class="section-intro">
+        <span class="section-eyebrow">DAILY WELL-BEING CHECK-IN</span>
+        <h2>Reflect on your routine in three calm steps</h2>
+        <p>
+          Adjust the sliders to match a typical day, or pick a sample student routine below to explore instant visual insights.
         </p>
-      </div>
 
-      <!-- 3 One-Click Sample Student Presets -->
-      <div class="presets-bento" aria-label="Quick-load sample student profiles">
-        <div class="presets-header">
-          <span class="presets-label">1-Click Sample Student Archetypes</span>
-          <span class="presets-hint">Select a persona to morph telemetry &amp; test inference</span>
-        </div>
-        <div class="presets-grid">
-          <button type="button" class="preset-btn active" data-preset="balanced">
-            <div class="preset-top-row">
-              <span class="preset-tag tag-balanced">Moderate Habits</span>
-              <span class="preset-quick-stat">135 unlocks</span>
-            </div>
-            <span class="preset-name">Balanced Student</span>
-            <span class="preset-meta">21y Undergrad • Instagram • 4.2h screen • 7.2h sleep</span>
+        <!-- Clean, Uncluttered Sample Persona Pills -->
+        <div class="persona-bar" role="group" aria-label="Try a sample student routine">
+          <span class="persona-caption">Quick try:</span>
+          <button type="button" class="persona-pill active" data-preset="balanced">
+            Balanced Routine
           </button>
-
-          <button type="button" class="preset-btn" data-preset="scroller">
-            <div class="preset-top-row">
-              <span class="preset-tag tag-strained">Digital Overload</span>
-              <span class="preset-quick-stat">245 unlocks</span>
-            </div>
-            <span class="preset-name">Heavy Scroller / Sleep Deprived</span>
-            <span class="preset-meta">19y Undergrad • TikTok • 7.8h screen • 4.8h sleep</span>
+          <button type="button" class="persona-pill" data-preset="scroller">
+            Late-Night Scroller
           </button>
-
-          <button type="button" class="preset-btn" data-preset="grad">
-            <div class="preset-top-row">
-              <span class="preset-tag tag-thriving">Restorative Flow</span>
-              <span class="preset-quick-stat">75 unlocks</span>
-            </div>
-            <span class="preset-name">Focused Grad Student</span>
-            <span class="preset-meta">24y Graduate • LinkedIn • 1.8h screen • 8.2h sleep</span>
+          <button type="button" class="persona-pill" data-preset="grad">
+            Rested Graduate
           </button>
         </div>
       </div>
-    </section>
 
-    <!-- Asymmetric Bento Dashboard Grid -->
-    <div class="bento-workspace">
-      <!-- =================================================================
-           LEFT BENTO COLUMN: 24H ALLOCATION BAR + INTERACTIVE CONTROLS
-           ================================================================= -->
-      <div class="bento-left-col">
-        <!-- Bento Tile 1: Live 24-Hour Day Allocation Stacked Bar -->
-        <section class="bento-card day-bar-card" aria-label="Live 24-Hour Day Allocation">
-          <div class="tile-header-compact">
-            <div>
-              <span class="tile-kicker">Real-Time Circadian Budget</span>
-              <h2 class="tile-title-sm">24-Hour Daily Time Allocation</h2>
+      <!-- Clean White Guided Check-In Card -->
+      <div class="checkin-card">
+        <!-- 3-Step Tab Header -->
+        <div class="step-tabs" role="tablist" aria-label="Check-in steps">
+          <button
+            type="button"
+            class="step-tab active"
+            data-step-target="1"
+            role="tab"
+            aria-selected="true"
+          >
+            <span class="step-badge">1</span>
+            <span>About You</span>
+          </button>
+          <button
+            type="button"
+            class="step-tab"
+            data-step-target="2"
+            role="tab"
+            aria-selected="false"
+          >
+            <span class="step-badge">2</span>
+            <span>Digital Habits</span>
+          </button>
+          <button
+            type="button"
+            class="step-tab"
+            data-step-target="3"
+            role="tab"
+            aria-selected="false"
+          >
+            <span class="step-badge">3</span>
+            <span>Rest &amp; Mind</span>
+          </button>
+        </div>
+
+        <form id="prediction-form" novalidate>
+          <!-- STEP 1: ABOUT YOU (Only 4 clean fields) -->
+          <div class="step-pane active" data-step="1">
+            <div class="pane-header">
+              <h3>Tell us a little about your academic stage</h3>
+              <p>Used purely to contextualize daily study and social patterns.</p>
             </div>
-            <span id="day-load-badge" class="day-load-badge load-healthy">
-              17.2h Tracked • Balanced Day
-            </span>
-          </div>
 
-          <!-- Animated Stacked Horizontal Bar -->
-          <div class="day-bar-track" role="img" aria-label="24-hour time allocation stacked bar">
-            <div id="seg-sleep" class="day-seg seg-sleep" style="width: 30%" title="Sleep"></div>
-            <div id="seg-screen" class="day-seg seg-screen" style="width: 17.5%" title="Social Media"></div>
-            <div id="seg-study" class="day-seg seg-study" style="width: 16.7%" title="Study"></div>
-            <div id="seg-exercise" class="day-seg seg-exercise" style="width: 7.5%" title="Exercise"></div>
-            <div id="seg-free" class="day-seg seg-free" style="width: 28.3%" title="Remaining Hours"></div>
-          </div>
-
-          <!-- Color-Coded Legend Readouts -->
-          <div class="day-legend">
-            <div class="legend-chip">
-              <span class="legend-dot seg-sleep"></span>
-              <span>Sleep</span>
-              <strong id="leg-sleep">7.2h</strong>
+            <div class="control-block">
+              <div class="label-row">
+                <label for="Age">Your Age</label>
+                <output id="Age-value" for="Age" class="readout-badge">21 years</output>
+              </div>
+              <input
+                type="range"
+                id="Age"
+                name="Age"
+                min="16"
+                max="30"
+                step="1"
+                value="21"
+                class="calm-slider"
+              />
+              <div class="slider-hints">
+                <span>16</span>
+                <span>23</span>
+                <span>30</span>
+              </div>
             </div>
-            <div class="legend-chip">
-              <span class="legend-dot seg-screen"></span>
-              <span>Social Media</span>
-              <strong id="leg-screen">4.2h</strong>
-            </div>
-            <div class="legend-chip">
-              <span class="legend-dot seg-study"></span>
-              <span>Study</span>
-              <strong id="leg-study">4.0h</strong>
-            </div>
-            <div class="legend-chip">
-              <span class="legend-dot seg-exercise"></span>
-              <span>Exercise</span>
-              <strong id="leg-exercise">1.8h</strong>
-            </div>
-            <div class="legend-chip">
-              <span class="legend-dot seg-free"></span>
-              <span>Other / Free</span>
-              <strong id="leg-free">6.8h</strong>
-            </div>
-          </div>
-        </section>
 
-        <!-- Bento Tile 2: Student Profile & Habit Input Form -->
-        <section class="bento-card form-card" aria-labelledby="form-heading">
-          <div class="card-header">
-            <div>
-              <span class="tile-kicker">Feature Vector Input (12D)</span>
-              <h2 id="form-heading">Student Profile &amp; Behavioral Routine</h2>
-            </div>
-            <span id="preset-status-chip" class="preset-chip">Preset: Balanced Student</span>
-          </div>
-
-          <form id="prediction-form" novalidate>
-            <!-- Section 01: Demographics & Academic Context -->
-            <fieldset class="form-group-section">
-              <legend class="section-legend">
-                <span class="step-num">01</span>
-                <span>Demographics &amp; Academic Context</span>
-              </legend>
-
-              <!-- Age Slider -->
-              <div class="slider-field">
-                <div class="field-label-row">
-                  <label for="Age">Student Age</label>
-                  <output id="Age-value" for="Age" class="value-pill">21 yrs</output>
-                </div>
-                <input
-                  type="range"
-                  id="Age"
-                  name="Age"
-                  min="16"
-                  max="30"
-                  step="1"
-                  value="21"
-                  class="range-slider"
-                />
-                <div class="range-ticks">
-                  <span>16 yrs</span>
-                  <span>Training core: 18–24 yrs</span>
-                  <span>30 yrs</span>
-                </div>
-              </div>
-
-              <div class="input-grid-3">
-                <!-- Gender -->
-                <div class="select-field">
-                  <label for="Gender">Gender</label>
-                  <div class="select-wrapper">
-                    <select id="Gender" name="Gender" required>
-                      <option value="Male" selected>Male</option>
-                      <option value="Female">Female</option>
-                    </select>
-                  </div>
-                </div>
-
-                <!-- Academic Level -->
-                <div class="select-field">
-                  <label for="Academic_Level">Academic Level</label>
-                  <div class="select-wrapper">
-                    <select id="Academic_Level" name="Academic_Level" required>
-                      <option value="High School">High School</option>
-                      <option value="Undergraduate" selected>Undergraduate</option>
-                      <option value="Graduate">Graduate</option>
-                    </select>
-                  </div>
-                </div>
-
-                <!-- Country -->
-                <div class="select-field">
-                  <label for="Country">Country</label>
-                  <div class="select-wrapper">
-                    <select id="Country" name="Country" required>
-                      <option value="India" selected>India</option>
-                      <option value="USA">USA</option>
-                      <option value="Canada">Canada</option>
-                      <option value="Australia">Australia</option>
-                      <option value="UK">UK</option>
-                      <option value="Germany">Germany</option>
-                      <option value="France">France</option>
-                      <option value="Mexico">Mexico</option>
-                      <option value="Turkey">Turkey</option>
-                      <option value="Spain">Spain</option>
-                      <option value="Ireland">Ireland</option>
-                      <option value="Japan">Japan</option>
-                      <option value="Denmark">Denmark</option>
-                      <option value="Switzerland">Switzerland</option>
-                      <option value="Nepal">Nepal</option>
-                      <option value="Other">Other</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-            </fieldset>
-
-            <!-- Section 02: Digital & Social Media Engagement -->
-            <fieldset class="form-group-section">
-              <legend class="section-legend">
-                <span class="step-num">02</span>
-                <span>Social Media &amp; Phone Attention Load</span>
-              </legend>
-
-              <div class="input-grid-2">
-                <!-- Most Used Platform -->
-                <div class="select-field">
-                  <label for="Most_Used_Platform">Primary Social Platform</label>
-                  <div class="select-wrapper">
-                    <select id="Most_Used_Platform" name="Most_Used_Platform" required>
-                      <option value="Instagram" selected>Instagram</option>
-                      <option value="TikTok">TikTok</option>
-                      <option value="Facebook">Facebook</option>
-                      <option value="LinkedIn">LinkedIn</option>
-                      <option value="YouTube">YouTube</option>
-                      <option value="Twitter">Twitter</option>
-                      <option value="Snapchat">Snapchat</option>
-                      <option value="WhatsApp">WhatsApp</option>
-                      <option value="LINE">LINE</option>
-                      <option value="VKontakte">VKontakte</option>
-                      <option value="KakaoTalk">KakaoTalk</option>
-                      <option value="WeChat">WeChat</option>
-                    </select>
-                  </div>
-                </div>
-
-                <!-- Purpose of Use -->
-                <div class="select-field">
-                  <label for="Purpose_Of_Use">Primary Motivation</label>
-                  <div class="select-wrapper">
-                    <select id="Purpose_Of_Use" name="Purpose_Of_Use" required>
-                      <option value="Entertainment" selected>Entertainment</option>
-                      <option value="Education">Education</option>
-                      <option value="Networking">Networking</option>
-                      <option value="News">News</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Avg Daily Usage Hours Slider -->
-              <div class="slider-field">
-                <div class="field-label-row">
-                  <label for="Avg_Daily_Usage_Hours">Average Daily Social Media Screen Time</label>
-                  <output id="Avg_Daily_Usage_Hours-value" for="Avg_Daily_Usage_Hours" class="value-pill pill-coral">
-                    4.2 hrs/day
-                  </output>
-                </div>
-                <input
-                  type="range"
-                  id="Avg_Daily_Usage_Hours"
-                  name="Avg_Daily_Usage_Hours"
-                  min="0.5"
-                  max="12.0"
-                  step="0.1"
-                  value="4.2"
-                  class="range-slider slider-coral"
-                />
-                <div class="range-ticks">
-                  <span>0.5h (Minimal)</span>
-                  <span>3–5h (Moderate)</span>
-                  <span>12.0h (Extreme)</span>
-                </div>
-              </div>
-
-              <!-- Daily Unlocks Slider -->
-              <div class="slider-field">
-                <div class="field-label-row">
-                  <label for="Daily_Unlocks">Daily Phone Unlocks (Attention Fragmentation)</label>
-                  <output id="Daily_Unlocks-value" for="Daily_Unlocks" class="value-pill pill-coral">
-                    135 unlocks
-                  </output>
-                </div>
-                <input
-                  type="range"
-                  id="Daily_Unlocks"
-                  name="Daily_Unlocks"
-                  min="15"
-                  max="300"
-                  step="1"
-                  value="135"
-                  class="range-slider slider-coral"
-                />
-                <div class="range-ticks">
-                  <span>15 / day (Deep Focus)</span>
-                  <span>~120 avg</span>
-                  <span>300 / day (Compulsive)</span>
-                </div>
-              </div>
-            </fieldset>
-
-            <!-- Section 03: Sleep, Study, Movement & Stress -->
-            <fieldset class="form-group-section">
-              <legend class="section-legend">
-                <span class="step-num">03</span>
-                <span>Sleep Architecture, Study, Movement &amp; Stress</span>
-              </legend>
-
-              <!-- Sleep Hours Per Night -->
-              <div class="slider-field">
-                <div class="field-label-row">
-                  <label for="Sleep_Hours_Per_Night">Sleep Duration Per Night</label>
-                  <output id="Sleep_Hours_Per_Night-value" for="Sleep_Hours_Per_Night" class="value-pill pill-violet">
-                    7.2 hrs/night
-                  </output>
-                </div>
-                <input
-                  type="range"
-                  id="Sleep_Hours_Per_Night"
-                  name="Sleep_Hours_Per_Night"
-                  min="3.0"
-                  max="11.0"
-                  step="0.1"
-                  value="7.2"
-                  class="range-slider slider-violet"
-                />
-                <div class="range-ticks">
-                  <span>3.0h (Severe Debt)</span>
-                  <span>7.5–8.5h (Optimal Recovery)</span>
-                  <span>11.0h</span>
-                </div>
-              </div>
-
-              <div class="input-grid-2">
-                <!-- Study Hours -->
-                <div class="slider-field compact">
-                  <div class="field-label-row">
-                    <label for="Study_Hours">Daily Study Focus</label>
-                    <output id="Study_Hours-value" for="Study_Hours" class="value-pill">
-                      4.0 hrs/day
-                    </output>
-                  </div>
-                  <input
-                    type="range"
-                    id="Study_Hours"
-                    name="Study_Hours"
-                    min="0.0"
-                    max="12.0"
-                    step="0.1"
-                    value="4.0"
-                    class="range-slider"
-                  />
-                  <div class="range-ticks">
-                    <span>0h</span>
-                    <span>4–7h sweet spot</span>
-                    <span>12h</span>
-                  </div>
-                </div>
-
-                <!-- Physical Activity Hours -->
-                <div class="slider-field compact">
-                  <div class="field-label-row">
-                    <label for="Physical_Activity_Hours">Physical Activity</label>
-                    <output id="Physical_Activity_Hours-value" for="Physical_Activity_Hours" class="value-pill pill-emerald">
-                      1.8 hrs/day
-                    </output>
-                  </div>
-                  <input
-                    type="range"
-                    id="Physical_Activity_Hours"
-                    name="Physical_Activity_Hours"
-                    min="0.0"
-                    max="5.0"
-                    step="0.1"
-                    value="1.8"
-                    class="range-slider slider-emerald"
-                  />
-                  <div class="range-ticks">
-                    <span>0h</span>
-                    <span>1.5–2.5h buffer</span>
-                    <span>5h</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Perceived Stress Level (Interactive Segmented Pills synced with Select) -->
-              <div class="select-field stress-control-block">
-                <div class="field-label-row">
-                  <label for="Stress_Level">Self-Reported Daily Stress Level</label>
-                </div>
-
-                <!-- Interactive Visual Stress Pills -->
-                <div class="stress-pills" role="group" aria-label="Quick select stress level">
-                  <button type="button" class="stress-pill" data-stress="Low">Low</button>
-                  <button type="button" class="stress-pill active" data-stress="Medium">Medium</button>
-                  <button type="button" class="stress-pill" data-stress="High">High</button>
-                  <button type="button" class="stress-pill" data-stress="Very High">Very High</button>
-                </div>
-
-                <!-- Canonical Select Element preserving exact Pydantic / form semantics -->
-                <div class="select-wrapper sr-accessible-select">
-                  <select id="Stress_Level" name="Stress_Level" required>
-                    <option value="Low">Low</option>
-                    <option value="Medium" selected>Medium</option>
-                    <option value="High">High</option>
-                    <option value="Very High">Very High</option>
+            <div class="fields-grid-3">
+              <div class="field-box">
+                <label for="Gender">Gender</label>
+                <div class="clean-select">
+                  <select id="Gender" name="Gender" required>
+                    <option value="Male" selected>Male</option>
+                    <option value="Female">Female</option>
                   </select>
                 </div>
               </div>
-            </fieldset>
 
-            <!-- Form Submit Actions -->
-            <div class="form-actions">
-              <button type="submit" id="predict-btn" class="primary-btn">
-                <span id="btn-spinner" class="btn-spinner hidden" aria-hidden="true"></span>
-                <svg id="btn-spark-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M13 2L3 14H12L11 22L21 10H12L13 2Z"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                <span id="predict-btn-text">Predict Mental Health Score</span>
-              </button>
-              <button
-                type="button"
-                id="reset-btn"
-                class="secondary-btn"
-                title="Reset form back to Balanced Student defaults"
-              >
-                Reset
+              <div class="field-box">
+                <label for="Academic_Level">Academic Level</label>
+                <div class="clean-select">
+                  <select id="Academic_Level" name="Academic_Level" required>
+                    <option value="High School">High School</option>
+                    <option value="Undergraduate" selected>Undergraduate</option>
+                    <option value="Graduate">Graduate</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-box">
+                <label for="Country">Country</label>
+                <div class="clean-select">
+                  <select id="Country" name="Country" required>
+                    <option value="India" selected>India</option>
+                    <option value="USA">USA</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="UK">UK</option>
+                    <option value="Germany">Germany</option>
+                    <option value="France">France</option>
+                    <option value="Mexico">Mexico</option>
+                    <option value="Turkey">Turkey</option>
+                    <option value="Spain">Spain</option>
+                    <option value="Ireland">Ireland</option>
+                    <option value="Japan">Japan</option>
+                    <option value="Denmark">Denmark</option>
+                    <option value="Switzerland">Switzerland</option>
+                    <option value="Nepal">Nepal</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="pane-nav-row single-right">
+              <button type="button" class="cobalt-btn next-step-btn" data-next="2">
+                Continue to Digital Habits →
               </button>
             </div>
-          </form>
-        </section>
+          </div>
+
+          <!-- STEP 2: DIGITAL HABITS (Only 4 clean fields) -->
+          <div class="step-pane" data-step="2">
+            <div class="pane-header">
+              <h3>How does screen time fit into your day?</h3>
+              <p>Gentle honesty helps reveal how digital stimulation affects rest.</p>
+            </div>
+
+            <div class="fields-grid-2">
+              <div class="field-box">
+                <label for="Most_Used_Platform">Most Used App</label>
+                <div class="clean-select">
+                  <select id="Most_Used_Platform" name="Most_Used_Platform" required>
+                    <option value="Instagram" selected>Instagram</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="Twitter">Twitter / X</option>
+                    <option value="Snapchat">Snapchat</option>
+                    <option value="LINE">LINE</option>
+                    <option value="VKontakte">VKontakte</option>
+                    <option value="KakaoTalk">KakaoTalk</option>
+                    <option value="WeChat">WeChat</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-box">
+                <label for="Purpose_Of_Use">Main Reason for Using It</label>
+                <div class="clean-select">
+                  <select id="Purpose_Of_Use" name="Purpose_Of_Use" required>
+                    <option value="Entertainment" selected>Entertainment &amp; Relaxing</option>
+                    <option value="Education">Learning &amp; Education</option>
+                    <option value="Networking">Connecting &amp; Networking</option>
+                    <option value="News">News &amp; Updates</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="label-row">
+                <label for="Avg_Daily_Usage_Hours">Daily Social Media Screen Time</label>
+                <output id="Avg_Daily_Usage_Hours-value" for="Avg_Daily_Usage_Hours" class="readout-badge">
+                  4.2 hrs / day
+                </output>
+              </div>
+              <input
+                type="range"
+                id="Avg_Daily_Usage_Hours"
+                name="Avg_Daily_Usage_Hours"
+                min="0.5"
+                max="12.0"
+                step="0.1"
+                value="4.2"
+                class="calm-slider"
+              />
+              <div class="slider-hints">
+                <span>0.5h (Light)</span>
+                <span>3.5h (Balanced)</span>
+                <span>12h (Heavy)</span>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="label-row">
+                <label for="Daily_Unlocks">Estimated Phone Pickups / Unlocks per Day</label>
+                <output id="Daily_Unlocks-value" for="Daily_Unlocks" class="readout-badge">
+                  135 pickups
+                </output>
+              </div>
+              <input
+                type="range"
+                id="Daily_Unlocks"
+                name="Daily_Unlocks"
+                min="15"
+                max="300"
+                step="1"
+                value="135"
+                class="calm-slider"
+              />
+              <div class="slider-hints">
+                <span>15 (Calm focus)</span>
+                <span>110 (Typical)</span>
+                <span>300 (Frequent checking)</span>
+              </div>
+            </div>
+
+            <div class="pane-nav-row">
+              <button type="button" class="ghost-btn prev-step-btn" data-prev="1">
+                ← Back
+              </button>
+              <button type="button" class="cobalt-btn next-step-btn" data-next="3">
+                Continue to Rest &amp; Mind →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: REST, MOVEMENT & STRESS (4 clean fields + Submit) -->
+          <div class="step-pane" data-step="3">
+            <div class="pane-header">
+              <h3>Sleep, focus, movement &amp; how you feel</h3>
+              <p>These restorative habits form the foundation of daily mental clarity.</p>
+            </div>
+
+            <div class="control-block">
+              <div class="label-row">
+                <label for="Sleep_Hours_Per_Night">Sleep per Night</label>
+                <output id="Sleep_Hours_Per_Night-value" for="Sleep_Hours_Per_Night" class="readout-badge">
+                  7.2 hrs / night
+                </output>
+              </div>
+              <input
+                type="range"
+                id="Sleep_Hours_Per_Night"
+                name="Sleep_Hours_Per_Night"
+                min="3.0"
+                max="11.0"
+                step="0.1"
+                value="7.2"
+                class="calm-slider"
+              />
+              <div class="slider-hints">
+                <span>3h (Low rest)</span>
+                <span>8h (Restorative)</span>
+                <span>11h</span>
+              </div>
+            </div>
+
+            <div class="fields-grid-2">
+              <div class="control-block compact-block">
+                <div class="label-row">
+                  <label for="Study_Hours">Focused Study</label>
+                  <output id="Study_Hours-value" for="Study_Hours" class="readout-badge">
+                    4.0 hrs / day
+                  </output>
+                </div>
+                <input
+                  type="range"
+                  id="Study_Hours"
+                  name="Study_Hours"
+                  min="0.0"
+                  max="12.0"
+                  step="0.1"
+                  value="4.0"
+                  class="calm-slider"
+                />
+              </div>
+
+              <div class="control-block compact-block">
+                <div class="label-row">
+                  <label for="Physical_Activity_Hours">Movement &amp; Exercise</label>
+                  <output id="Physical_Activity_Hours-value" for="Physical_Activity_Hours" class="readout-badge">
+                    1.8 hrs / day
+                  </output>
+                </div>
+                <input
+                  type="range"
+                  id="Physical_Activity_Hours"
+                  name="Physical_Activity_Hours"
+                  min="0.0"
+                  max="5.0"
+                  step="0.1"
+                  value="1.8"
+                  class="calm-slider"
+                />
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="label-row">
+                <label for="Stress_Level">How heavy has daily stress felt lately?</label>
+              </div>
+              <div class="calm-stress-choices" role="group" aria-label="Daily stress level">
+                <button type="button" class="stress-choice" data-stress="Low">Calm &amp; Low</button>
+                <button type="button" class="stress-choice active" data-stress="Medium">Moderate</button>
+                <button type="button" class="stress-choice" data-stress="High">Elevated</button>
+                <button type="button" class="stress-choice" data-stress="Very High">Overwhelmed</button>
+              </div>
+              <select id="Stress_Level" name="Stress_Level" class="sr-only" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Very High">Very High</option>
+              </select>
+            </div>
+
+            <div id="form-error-alert" class="error-banner hidden" role="alert"></div>
+
+            <div class="pane-nav-row">
+              <button type="button" class="ghost-btn prev-step-btn" data-prev="2">
+                ← Back
+              </button>
+              <button type="submit" id="predict-btn" class="iris-submit-btn">
+                <span id="predict-spinner" class="spinner hidden" aria-hidden="true"></span>
+                <span id="predict-btn-label">View My Wellness Analysis ↗</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: CLEAR, SPACIOUS VISUAL WELLNESS REPORT & GRAPHS
+       ===================================================================== -->
+  <section id="insights" class="section-block insights-section" aria-live="polite">
+    <div class="shell">
+      <div class="section-intro">
+        <span class="section-eyebrow">YOUR PERSONAL WELL-BEING REPORT</span>
+        <h2>Clear visual insights into your daily balance</h2>
+        <p>
+          See how your sleep, screen habits, movement, and stress come together—compared gently against healthy student benchmarks.
+        </p>
       </div>
 
-      <!-- =================================================================
-           RIGHT BENTO COLUMN: GAUGE + WHAT-IF + RADAR + MLP PULSE + INSIGHTS
-           ================================================================= -->
-      <aside class="bento-right-col" aria-live="polite">
-        <!-- Bento Tile 3: Primary Wellness Gauge, What-If Optimizer & Recent Runs -->
-        <section id="results-card" class="bento-card results-card tier-neutral">
-          <div class="results-header">
-            <div>
-              <span class="tile-kicker">Deep Learning Output</span>
-              <h2>Wellness Score &amp; Tier</h2>
-            </div>
-            <span id="tier-badge" class="tier-badge badge-neutral">Ready to Predict</span>
+      <!-- ROW 1: WELLNESS SCORE HERO CARD + 24-HOUR DAILY RHYTHM DONUT -->
+      <div class="report-top-grid">
+        <!-- Card 1: Score Ring + Warm Summary + 1-Click Gentle Reset Preview -->
+        <article id="score-hero-card" class="clean-card score-card tier-balanced">
+          <div class="card-top-bar">
+            <span class="card-kicker">OVERALL WELLNESS INDEX</span>
+            <span id="tier-pill" class="tier-pill">Balanced</span>
           </div>
 
-          <!-- Clean API Error / 503 Artifacts Alert Box -->
-          <div id="error-box" class="error-box hidden" role="alert">
-            <div class="error-title-row">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
-                <path d="M12 8V12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                <circle cx="12" cy="16" r="1" fill="currentColor" />
-              </svg>
-              <strong id="error-title">Model Unavailable</strong>
-            </div>
-            <p id="error-message"></p>
-          </div>
-
-          <!-- Animated SVG Circular Score Gauge (0 to 10) -->
-          <div class="gauge-hero-grid">
-            <div class="gauge-wrapper">
-              <svg
-                class="score-gauge-svg"
-                viewBox="0 0 190 190"
-                role="img"
-                aria-label="Predicted Mental Health Score Gauge out of 10"
-              >
+          <div class="score-visual-row">
+            <div class="score-ring-box">
+              <svg class="score-ring-svg" viewBox="0 0 180 180" role="img" aria-label="Mental wellness score out of 10">
                 <defs>
-                  <filter id="gaugeGlow" x="-25%" y="-25%" width="150%" height="150%">
-                    <feGaussianBlur stdDeviation="4" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
+                  <linearGradient id="scoreArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1849B6" />
+                    <stop offset="100%" stop-color="#7B5CFA" />
+                  </linearGradient>
                 </defs>
-                <!-- Subtle outer decorative dashed ring -->
+                <circle class="ring-bg" cx="90" cy="90" r="74" fill="none" stroke-width="12" />
                 <circle
-                  class="gauge-outer-ring"
-                  cx="95"
-                  cy="95"
-                  r="87"
+                  id="score-ring-arc"
+                  class="ring-fg"
+                  cx="90"
+                  cy="90"
+                  r="74"
                   fill="none"
-                  stroke-width="1"
-                  stroke-dasharray="3 6"
-                />
-                <!-- Background track circle -->
-                <circle
-                  class="gauge-track"
-                  cx="95"
-                  cy="95"
-                  r="76"
-                  fill="none"
-                  stroke-width="13"
-                />
-                <!-- Animated foreground progress arc (2 * pi * 76 ≈ 477.52) -->
-                <circle
-                  id="gauge-progress"
-                  class="gauge-progress"
-                  cx="95"
-                  cy="95"
-                  r="76"
-                  fill="none"
-                  stroke-width="13"
+                  stroke="url(#scoreArcGrad)"
+                  stroke-width="12"
                   stroke-linecap="round"
-                  stroke-dasharray="477.52"
-                  stroke-dashoffset="477.52"
-                  filter="url(#gaugeGlow)"
+                  stroke-dasharray="464.96"
+                  stroke-dashoffset="464.96"
                 />
               </svg>
-
-              <div class="gauge-center">
-                <span class="gauge-caption">Wellness Index</span>
-                <div class="gauge-score-row">
-                  <span id="score-number" class="gauge-score">—</span>
-                  <span class="gauge-max">/ 10</span>
-                </div>
-                <span id="gauge-sublabel" class="gauge-sublabel">Awaiting inference</span>
+              <div class="ring-center-text">
+                <span id="score-value" class="score-big">6.8</span>
+                <span class="score-of-ten">out of 10</span>
               </div>
             </div>
 
-            <!-- Narrative Summary & Scale Legend beside/under Gauge -->
-            <div class="gauge-side-info">
-              <p id="result-summary" class="summary-text">
-                Select a sample student archetype or tune the sliders on the left, then click
-                <strong>Predict Mental Health Score</strong> to fire the Keras MLP pipeline.
+            <div class="score-narrative">
+              <h3 id="score-headline">Steady daily balance</h3>
+              <p id="score-summary">
+                Your routine maintains a supportive foundation, with gentle opportunities to protect deeper evening rest.
               </p>
 
-              <div class="tier-scale" aria-label="Wellness score tier scale">
-                <div class="scale-item">
-                  <span class="scale-dot dot-risk"></span>
-                  <span>0–4.7 High Risk</span>
+              <!-- Simple 4-Tier Visual Scale Bar -->
+              <div class="simple-scale">
+                <div class="scale-bar">
+                  <span class="sb-seg sb-risk"></span>
+                  <span class="sb-seg sb-strained"></span>
+                  <span class="sb-seg sb-balanced"></span>
+                  <span class="sb-seg sb-thriving"></span>
+                  <span id="scale-marker" class="scale-marker" style="left: 68%"></span>
                 </div>
-                <div class="scale-item">
-                  <span class="scale-dot dot-strained"></span>
-                  <span>4.8–5.9 Strained</span>
-                </div>
-                <div class="scale-item">
-                  <span class="scale-dot dot-balanced"></span>
-                  <span>6.0–7.4 Balanced</span>
-                </div>
-                <div class="scale-item">
-                  <span class="scale-dot dot-thriving"></span>
-                  <span>7.5–10 Thriving</span>
+                <div class="scale-labels">
+                  <span>Needs Care</span>
+                  <span>Strained</span>
+                  <span>Balanced</span>
+                  <span>Thriving</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Quick 3-Metric Habit Balance Snapshot -->
-          <div id="snapshot-pills" class="snapshot-grid">
-            <div class="snapshot-item">
-              <span class="snapshot-label">Screen Exposure</span>
-              <strong id="snap-screen">4.2h / day</strong>
-            </div>
-            <div class="snapshot-item">
-              <span class="snapshot-label">Sleep Recovery</span>
-              <strong id="snap-sleep">7.2h / night</strong>
-            </div>
-            <div class="snapshot-item">
-              <span class="snapshot-label">Activity &amp; Stress</span>
-              <strong id="snap-stress">1.8h • Medium</strong>
-            </div>
-          </div>
-
-          <!-- Interactive What-If Habit Optimizer Simulator (Revealed after first prediction) -->
-          <div id="whatif-panel" class="whatif-panel hidden">
-            <div class="whatif-header">
+          <!-- Simple, Encouraging "Gentle Habit Reset" Simulator -->
+          <div id="gentle-reset-box" class="gentle-reset-box">
+            <div class="reset-prompt-row">
               <div>
-                <span class="whatif-kicker">Counterfactual AI Simulator</span>
-                <h3 class="whatif-title">What-If Habit Optimizer</h3>
+                <strong>Curious what small habit shifts could do?</strong>
+                <p id="reset-suggestion-text">Preview trimming screen time &amp; adding restful sleep.</p>
               </div>
-              <button type="button" id="whatif-btn" class="whatif-btn">
-                <span id="whatif-btn-label">Simulate Recovery Boost (-2h Screen, +1.5h Sleep)</span>
+              <button type="button" id="simulate-reset-btn" class="soft-pill-btn">
+                Preview Gentle Reset
               </button>
             </div>
 
-            <!-- Simulated Delta Comparison Result -->
-            <div id="whatif-result" class="whatif-result hidden">
-              <div class="whatif-comparison">
-                <div class="whatif-score-box">
-                  <span class="whatif-box-label">Current</span>
-                  <strong id="whatif-base-score">6.80</strong>
-                </div>
-                <span class="whatif-arrow" aria-hidden="true">→</span>
-                <div class="whatif-score-box box-optimized">
-                  <span class="whatif-box-label">Optimized</span>
-                  <strong id="whatif-opt-score">7.95</strong>
-                </div>
-                <span id="whatif-delta-badge" class="whatif-delta-badge">+1.15 pts Potential Gain</span>
+            <div id="reset-outcome-row" class="reset-outcome-row hidden">
+              <div class="outcome-numbers">
+                <span>Today: <strong id="reset-before">6.81</strong></span>
+                <span class="arrow-sep">→</span>
+                <span>With gentle reset: <strong id="reset-after" class="highlight-cobalt">7.92</strong></span>
+                <span id="reset-gain-pill" class="gain-pill">+1.11 pts</span>
               </div>
-              <div class="whatif-Tweaks-row">
-                <span id="whatif-tweaks-desc" class="whatif-tweaks-desc"></span>
-                <button type="button" id="whatif-apply-btn" class="whatif-apply-link">
-                  Apply Habits to Form →
-                </button>
-              </div>
+              <button type="button" id="apply-reset-btn" class="text-action-btn">
+                Try these habits →
+              </button>
             </div>
           </div>
+        </article>
 
-          <!-- Recent Predictions Comparison Strip (Last 3 Runs) -->
-          <div id="recent-runs-panel" class="recent-runs-panel hidden">
-            <span class="recent-runs-label">Recent Inference Runs (Click to reload)</span>
-            <div id="recent-runs-list" class="recent-runs-list"></div>
+        <!-- Card 2: 24-Hour Daily Rhythm Donut Graph -->
+        <article class="clean-card rhythm-card">
+          <div class="card-top-bar">
+            <span class="card-kicker">DAILY RHYTHM</span>
+            <span id="rhythm-status" class="subtle-tag">24-Hour Balance</span>
           </div>
-        </section>
+          <h3 class="graph-title">Where your 24 hours go</h3>
 
-        <!-- Bento Dual Row: 5-Axis Behavioral Radar + Keras MLP Pulse Visualizer -->
-        <div class="bento-mini-grid">
-          <!-- Bento Tile 4: Live Interactive 5-Axis SVG Behavioral Radar Chart -->
-          <section class="bento-card radar-card" aria-label="5-Axis Behavioral Balance Radar">
-            <div class="tile-header-compact">
-              <div>
-                <span class="tile-kicker">Live Polygon Telemetry</span>
-                <h3 class="tile-title-sm">5-Axis Wellness Radar</h3>
-              </div>
-              <div class="radar-legend-inline">
-                <span class="r-leg r-you">Current</span>
-                <span class="r-leg r-opt">Optimal</span>
-              </div>
-            </div>
-
-            <div class="radar-svg-wrap">
-              <svg
-                id="radar-svg"
-                viewBox="0 0 260 240"
-                class="radar-svg"
-                role="img"
-                aria-label="5-axis spider chart comparing Sleep Recovery, Screen Discipline, Study Focus, Physical Activity, and Stress Resilience against an optimal student benchmark"
-              >
-                <!-- Concentric Pentagon Grid Rings (25%, 50%, 75%, 100%) -->
-                <g id="radar-grid-rings" class="radar-grid-rings"></g>
-                <!-- 5 Spokes from center -->
-                <g id="radar-spokes" class="radar-spokes"></g>
-                <!-- Dashed Optimal Benchmark Pentagon -->
-                <polygon id="radar-benchmark-poly" class="radar-benchmark-poly" points="" />
-                <!-- Live Morphing Student Polygon -->
-                <polygon id="radar-student-poly" class="radar-student-poly" points="" />
-                <!-- 5 Vertex Dots -->
-                <g id="radar-dots"></g>
-                <!-- Axis Labels -->
-                <g id="radar-labels" class="radar-labels"></g>
+          <div class="donut-layout">
+            <div class="donut-wrap">
+              <svg id="rhythm-donut-svg" viewBox="0 0 160 160" class="donut-svg" role="img" aria-label="24-hour breakdown donut chart">
+                <circle cx="80" cy="80" r="58" fill="none" stroke="#EEF3FB" stroke-width="18" />
+                <g id="donut-segments"></g>
               </svg>
-            </div>
-          </section>
-
-          <!-- Bento Tile 5: Animated Keras Neural Network Pulse Visualizer -->
-          <section class="bento-card mlp-card" aria-label="Keras Neural Network Architecture">
-            <div class="tile-header-compact">
-              <div>
-                <span class="tile-kicker">Forward-Pass Topology</span>
-                <h3 class="tile-title-sm">Keras MLP Pulse</h3>
-              </div>
-              <span id="mlp-status-pill" class="mlp-status-pill">Idle • 4 Layers</span>
-            </div>
-
-            <div class="mlp-svg-wrap">
-              <svg
-                id="mlp-svg"
-                viewBox="0 0 280 205"
-                class="mlp-svg"
-                role="img"
-                aria-label="Keras Multi-Layer Perceptron architecture: 12 Inputs to Dense 128 ReLU to Dense 64 ReLU to Dense 32 ReLU to Linear Output Score"
-              >
-                <!-- Synaptic edges and neurons generated cleanly by script.js -->
-                <g id="mlp-edges" class="mlp-edges"></g>
-                <g id="mlp-pulses" class="mlp-pulses"></g>
-                <g id="mlp-nodes" class="mlp-nodes"></g>
-                <g id="mlp-layer-labels" class="mlp-layer-labels"></g>
-              </svg>
-            </div>
-          </section>
-        </div>
-
-        <!-- Bento Tile 6: Personalized Habit Insights, JSON Inspector & Disclaimer -->
-        <section class="bento-card insights-card">
-          <div class="insights-block">
-            <div class="tile-header-compact">
-              <div>
-                <span class="tile-kicker">Actionable Behavioral Coaching</span>
-                <h3 class="tile-title-sm">Personalized Habit Insights</h3>
+              <div class="donut-center">
+                <strong id="donut-tracked-hrs">17.2h</strong>
+                <span>structured</span>
               </div>
             </div>
-            <ul id="insights-list" class="insights-list">
-              <li class="insight-item insight-neutral">
-                <span class="insight-icon" aria-hidden="true">✦</span>
-                <span>
-                  Protective buffers and risk-contributing habits (sleep debt, phone unlock
-                  fragmentation, screen curfew, and exercise) appear here after inference.
-                </span>
-              </li>
-            </ul>
+
+            <ul id="donut-legend" class="donut-legend"></ul>
           </div>
+        </article>
+      </div>
 
-          <!-- Collapsible Live API Payload Inspector -->
-          <details id="json-inspector" class="json-inspector">
-            <summary>Inspect Live API Telemetry (<code>POST /api/predict</code>)</summary>
-            <div class="json-panes">
-              <div>
-                <span class="json-label">Request Payload</span>
-                <pre id="json-request-preview" class="json-code">{}</pre>
-              </div>
-              <div>
-                <span class="json-label">FastAPI JSON Response</span>
-                <pre id="json-response-preview" class="json-code">// Run prediction to inspect JSON response</pre>
-              </div>
-            </div>
-          </details>
+      <!-- ROW 2: TWO CRYSTAL-CLEAR GRAPHS (HABITS VS HEALTHY GOAL + 5-PILLAR BALANCE WHEEL) -->
+      <div class="report-graphs-grid">
+        <!-- Graph A: Your Habits vs. Healthy Student Benchmark -->
+        <article class="clean-card">
+          <div class="card-top-bar">
+            <span class="card-kicker">HABIT COMPARISON GRAPH</span>
+            <span class="subtle-tag">You vs. Healthy Goal</span>
+          </div>
+          <h3 class="graph-title">Daily habits compared to healthy targets</h3>
+          <p class="graph-subtitle">
+            Solid bars show your routine; soft markers indicate the restorative student sweet spot.
+          </p>
 
-          <!-- Educational Disclaimer & Swagger Docs Footer -->
-          <footer class="results-footer">
-            <p class="disclaimer-box">
-              <strong>Disclaimer:</strong> Educational deep learning demonstration — not a
-              clinical diagnosis. If you or someone you know is experiencing mental health
-              distress, please contact campus counseling or a qualified healthcare professional.
-            </p>
-            <div class="results-footer-links">
-              <a href="/docs" target="_blank" rel="noopener noreferrer" class="footer-api-link">
-                Explore FastAPI Swagger UI (<code>/docs</code>) →
-              </a>
-            </div>
-          </footer>
-        </section>
-      </aside>
+          <div id="benchmark-bars" class="benchmark-bars"></div>
+        </article>
+
+        <!-- Graph B: 5-Dimension Mindful Balance Wheel -->
+        <article class="clean-card">
+          <div class="card-top-bar">
+            <span class="card-kicker">WELL-BEING HARMONY</span>
+            <span class="subtle-tag">5 Core Pillars</span>
+          </div>
+          <h3 class="graph-title">Mindful balance across five pillars</h3>
+          <p class="graph-subtitle">
+            A wider, rounder shape means steadier harmony across rest, focus, and calm.
+          </p>
+
+          <div class="radar-clean-wrap">
+            <svg id="clean-radar-svg" viewBox="0 0 300 245" class="clean-radar-svg" role="img" aria-label="5-pillar wellness balance chart">
+              <g id="clean-radar-rings"></g>
+              <g id="clean-radar-axes"></g>
+              <polygon id="clean-radar-ideal" class="radar-ideal-shape" points="" />
+              <polygon id="clean-radar-user" class="radar-user-shape" points="" />
+              <g id="clean-radar-points"></g>
+              <g id="clean-radar-labels"></g>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <!-- ROW 3: GENTLE PERSONALIZED REFLECTIONS -->
+      <div class="reflections-wrap">
+        <h3 class="reflections-heading">Personalized reflections for your routine</h3>
+        <div id="insights-grid" class="reflections-grid"></div>
+      </div>
     </div>
-  </main>
+  </section>
 
-  <!-- Main Application Script -->
+  <!-- =====================================================================
+       SECTION 4: CALM SELF-CARE PRACTICES & CLEAN FOOTER
+       ===================================================================== -->
+  <section id="selfcare" class="section-block selfcare-section">
+    <div class="shell">
+      <div class="section-intro">
+        <span class="section-eyebrow">GENTLE DAILY PRACTICES</span>
+        <h2>Small shifts that protect a healthier mind</h2>
+      </div>
+
+      <div class="selfcare-grid">
+        <article class="selfcare-card">
+          <span class="care-num">01</span>
+          <h3>45-Minute Digital Sunset</h3>
+          <p>
+            Stepping away from short-form feeds 45 minutes before sleep lets your nervous system settle naturally into deeper rest.
+          </p>
+        </article>
+
+        <article class="selfcare-card">
+          <span class="care-num">02</span>
+          <h3>Batch Phone Check-Ins</h3>
+          <p>
+            Silencing non-urgent notifications during 60-minute study blocks lowers daily pickups and eases background mental fatigue.
+          </p>
+        </article>
+
+        <article class="selfcare-card">
+          <span class="care-num">03</span>
+          <h3>Sunlight &amp; Gentle Movement</h3>
+          <p>
+            Even a 25-minute outdoor walk between classes acts as a natural reset for stress hormones and afternoon focus.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand-note">
+        <div class="brand-mark small-mark">
+          <svg class="clover-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="6.5" fill="currentColor" />
+            <circle cx="20" cy="12" r="6.5" fill="currentColor" />
+            <circle cx="12" cy="20" r="6.5" fill="currentColor" />
+            <circle cx="20" cy="20" r="6.5" fill="currentColor" />
+          </svg>
+          <span class="brand-name">MINDSPACE</span>
+        </div>
+        <p class="disclaimer-note">
+          Educational deep learning well-being tool trained on 5,000 student profiles — not a clinical diagnosis. If you are experiencing distress, please reach out to campus counseling or a healthcare professional.
+        </p>
+      </div>
+
+      <div class="footer-meta">
+        <span id="footer-model-status" class="footer-pill">Keras Neural Model · Ready</span>
+        <a href="/docs" target="_blank" rel="noopener noreferrer" class="footer-link">API Docs ↗</a>
+      </div>
+    </div>
+  </footer>
+
   <script
-    src="./script.js?v=2"
+    src="./script.js?v=3"
     defer
-    onerror="var s=document.createElement('script');s.src='/static/script.js?v=2';document.body.appendChild(s);"
+    onerror="var s=document.createElement('script');s.src='/static/script.js?v=3';document.body.appendChild(s);"
   ></script>
 </body>
 </html>

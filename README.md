@@ -1,6 +1,8 @@
 # Student Mental Health Prediction (Deep Learning + FastAPI)
 
-An end-to-end **Deep Learning** web application that predicts a student's **Mental Health Wellness Score (`0–10`)** from daily social media screen time, phone unlock frequency, sleep duration, physical activity, study workload, and perceived stress.
+An end-to-end **Deep Learning** web application that predicts a student's **Mental Health Wellness Score (`0–10`)** from daily social media screen time, phone unlock frequency, sleep duration, physical activity, study workload, and perceived stress—presented inside a soothing **Botanical Therapy Bento Dashboard** with live 5-axis radar telemetry, animated neural forward-pass visualization, and counterfactual *What-If* habit simulation.
+
+![MindPulse DL Botanical Therapy Dashboard](./docs/dashboard-preview.png)
 
 ---
 
@@ -35,9 +37,13 @@ StudentMentalHealthPrediction/
 │   ├── main.py                             # FastAPI server with zero-restart artifact hot-loading
 │   └── schemas.py                          # Pydantic v2 validation schemas for all 12 inputs
 ├── frontend/
+│   ├── assets/
+│   │   └── hero-mindful.jpg                # Hero illustration for the dashboard
 │   ├── index.html                          # Responsive interface with 3 one-click sample presets
 │   ├── styles.css                          # Academic-wellness design system & tier themes
 │   └── script.js                           # Live /api/health probe, /api/predict fetch & SVG gauge
+├── docs/
+│   └── dashboard-preview.png               # Screenshot used in this README
 ├── tests/
 │   └── test_api.py                         # Automated end-to-end FastAPI + Keras integration tests
 ├── requirements.txt
