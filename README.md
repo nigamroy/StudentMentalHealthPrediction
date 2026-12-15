@@ -2,7 +2,7 @@
 
 An end-to-end **Deep Learning** web application that predicts a student's **Mental Health Wellness Score (`0–10`)** from daily social media screen time, phone unlock frequency, sleep duration, physical activity, study workload, and perceived stress—presented inside a soothing **Botanical Therapy Bento Dashboard** with live 5-axis radar telemetry, animated neural forward-pass visualization, and counterfactual *What-If* habit simulation.
 
-![MindSpace Student Mental Health Dashboard](./docs/dashboard-preview.png)
+![MindSpace Student Mental Health Dashboard](./docs/dashboard-preview-v2.png)
 
 ---
 
@@ -43,7 +43,7 @@ StudentMentalHealthPrediction/
 │   ├── styles.css                          # Academic-wellness design system & tier themes
 │   └── script.js                           # Live /api/health probe, /api/predict fetch & SVG gauge
 ├── docs/
-│   └── dashboard-preview.png               # Screenshot used in this README
+│   └── dashboard-preview-v2.png            # Full-page screenshot used in this README
 ├── tests/
 │   └── test_api.py                         # Automated end-to-end FastAPI + Keras integration tests
 ├── requirements.txt
