@@ -1,0 +1,27 @@
+{
+  "model_name": "StudentMentalHealthDNN (TensorFlow/Keras MLP)",
+  "architecture": "Input -> Dense(128)+BN+ReLU+Dropout(0.20) -> Dense(64)+BN+ReLU+Dropout(0.15) -> Dense(32, ReLU) -> Dense(1)",
+  "optimizer": "Adam (initial lr=1e-3 with ReduceLROnPlateau)",
+  "loss": "Huber (delta=1.0)",
+  "feature_columns": [
+    "Age",
+    "Gender",
+    "Country",
+    "Academic_Level",
+    "Most_Used_Platform",
+    "Purpose_Of_Use",
+    "Avg_Daily_Usage_Hours",
+    "Daily_Unlocks",
+    "Study_Hours",
+    "Physical_Activity_Hours",
+    "Sleep_Hours_Per_Night",
+    "Stress_Level"
+  ],
+  "target_column": "Mental_Health_Score",
+  "test_metrics": {
+    "r2": 0.8415,
+    "mae": 0.3948,
+    "rmse": 0.516,
+    "within_0_5_pct": 70.93
+  }
+}
